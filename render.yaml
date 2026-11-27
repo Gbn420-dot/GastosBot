@@ -20,3 +20,6 @@ services:
         sync: false          # lo escribes tu en Render (4 a 6 digitos)
       - key: DATABASE_URL
         sync: false          # la cadena de conexion de Neon
+      # Opcional: minutos de inactividad antes de cerrar la sesion (1 a 240, por defecto 15)
+      # - key: SESSION_IDLE_MIN
+      #   value: "15"

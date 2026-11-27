@@ -1,0 +1,17 @@
+GastosBot Excel - guia rapida (Windows)
+
+1) Sin instalar nada (recomendado)
+   Descarga GastosBot Excel Setup (GastosBotExcel-Setup-X.Y.Z.exe) desde la pestana Actions o Releases del
+   repositorio, ejecutalo y listo. Crea un acceso en el menu Inicio (y opcionalmente en el Escritorio).
+   Uso: abre GastosBot Excel, elige tu respaldo CSV (en la app: Configuracion > Descargar respaldo) y pulsa "Crear Excel".
+   Tambien: clic derecho sobre el CSV > Enviar a > GastosBot Excel, o arrastra el CSV sobre el acceso directo.
+
+2) Como compilar el .exe
+   a) En GitHub: pestana Actions > "GastosBot Excel - compilar para Windows" > Run workflow. Descarga los
+      archivos de "Artifacts". Con una etiqueta excel-vX.Y.Z tambien se publican en Releases.
+   b) En tu PC: instala Python 3.10+ (y opcionalmente Inno Setup 6) y ejecuta windows\build.bat.
+
+3) Con Python, sin .exe y sin consola
+   pip install xlsxwriter   y luego doble clic en excel_tool\GastosBot_Excel.vbs
+
+Windows SmartScreen puede avisar de "editor desconocido" porque el .exe no esta firmado: Mas informacion > Ejecutar de todas formas.
