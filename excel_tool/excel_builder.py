@@ -94,7 +94,7 @@ def _fila_err(n, msg):
     raise ExcelError(f"Fila {n}: {msg}" if n else msg)
 
 
-def _dec(v, n, campo, positivo=False):
+def _dec(v, n, campo, positivo=False, no_negativo=False):
     try:
         d = Decimal(str(v).strip().replace(",", "."))
     except InvalidOperation:
@@ -103,6 +103,8 @@ def _dec(v, n, campo, positivo=False):
         _fila_err(n, f"{campo} fuera de rango.")
     if positivo and d <= 0:
         _fila_err(n, f"{campo} debe ser mayor que cero.")
+    if no_negativo and d < 0:
+        _fila_err(n, f"{campo} no puede ser negativo.")
     return d
 
 
@@ -223,7 +225,7 @@ def _leer_completo(filas):
         nodos = _ruta_de(cats, cid)
         m = {"fecha": _fecha(c[1], n), "tipo": tipo, "ruta": [x["nombre"] for x in nodos],
              "local": next((x["nombre"] for x in nodos if x["local"]), ""), "desc": _desesc(c[4]),
-             "bs": _dec(c[5], n, "monto_bs", True), "tasa": _dec(c[6], n, "tasa", True), "usd": _dec(c[7], n, "monto_usd", True)}
+             "bs": _dec(c[5], n, "monto_bs", True), "tasa": _dec(c[6], n, "tasa", no_negativo=True), "usd": _dec(c[7], n, "monto_usd", no_negativo=True)}
         d.movs.append(m)
         movs_ids[c[0]] = m
     facs = {}
@@ -260,7 +262,7 @@ def _leer_mensual(filas):
         local = ruta[1] if ruta[0].upper() == "NEGOCIOS" and len(ruta) >= 3 else ""
         d.movs.append({"fecha": _fecha(c[0], n, "Fecha"), "tipo": tipo, "ruta": ruta, "local": local,
                        "desc": _desesc(c[3], True), "bs": _dec(c[4], n, "Monto_Bs", True),
-                       "tasa": _dec(c[5], n, "Tasa_Aplicada", True), "usd": _dec(c[6], n, "Monto_USD", True)})
+                       "tasa": _dec(c[5], n, "Tasa_Aplicada", no_negativo=True), "usd": _dec(c[6], n, "Monto_USD", no_negativo=True)})
     d.movs.sort(key=lambda m: m["fecha"])
     return d
 
